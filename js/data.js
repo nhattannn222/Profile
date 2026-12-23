@@ -16,7 +16,7 @@ window.PORTFOLIO_DATA = {
   tracks: {
     data: {
       label: 'Data / AI',
-      intro: 'Tôi biến dữ liệu thô thành công cụ người khác dùng được. Đang tìm vị trí Intern / Fresher Data / AI.',
+      intro: 'Tôi biến dữ liệu thô thành công cụ người khác dùng được. Đang tìm vị trí Fresher Data / AI.',
       about: 'Tôi thích những câu hỏi có người đang cần câu trả lời, và cố đưa mọi phân tích thành một màn hình ai cũng tự bấm, tự hiểu được.',
       cv: 'assets/cv/NguyenHoangNhatTan_CV_Data-AI.pdf',
       projects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate'],
@@ -27,7 +27,7 @@ window.PORTFOLIO_DATA = {
     },
     blockchain: {
       label: 'Blockchain',
-      intro: 'Tôi xây ứng dụng blockchain chứng minh được mà không lộ dữ liệu. Đang tìm vị trí Intern / Fresher Blockchain.',
+      intro: 'Tôi xây ứng dụng blockchain chứng minh được mà không lộ dữ liệu. Đang tìm vị trí Fresher Blockchain.',
       about: 'Tôi quan tâm đến phần khó của blockchain: giữ riêng tư, kiểm chứng được, mà người dùng bình thường vẫn dùng dễ dàng.',
       cv: 'assets/cv/NguyenHoangNhatTan_CV_Blockchain.pdf',
       projects: ['bdu-studenttrust', 'ethereum-graph'],

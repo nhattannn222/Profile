@@ -41,7 +41,7 @@
   var facts = d.quickFacts.filter(function (f) { return f.value; });
   document.title = 'CV — ' + d.identity.name + ' — ' + t.label;
   document.getElementById('cv').innerHTML =
-    '<h1>' + e(d.identity.name) + '</h1><p class="role">Intern / Fresher ' + e(t.label) + '</p>' +
+    '<h1>' + e(d.identity.name) + '</h1><p class="role">Fresher ' + e(t.label) + '</p>' +
     '<div class="contact"><a href="mailto:' + e(c.email) + '">' + e(c.email) + '</a><a href="' + e(c.github) + '">' + e(c.github.replace('https://', '')) + '</a><a href="' + e(c.linkedin) + '">Hồ sơ LinkedIn</a>' +
       facts.map(function (f) { return '<span>' + e(f.label) + ': ' + e(f.value) + '</span>'; }).join('') + '</div>' +
     '<h2>Giới thiệu</h2><p>' + e(t.cvSummary) + '</p>' +
