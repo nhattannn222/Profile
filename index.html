@@ -50,26 +50,14 @@
 </head>
 <body>
 
-<div class="scroll-progress" aria-hidden="true"></div>
-
 <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
 
-<!-- ================= HEADER / NAV ================= -->
-<header class="site-header" id="site-header">
-  <nav class="nav container" aria-label="Điều hướng chính">
-    <a href="#home" class="nav__brand" aria-label="Nguyễn Hoàng Nhật Tân — về đầu trang">NHNT<span>.</span></a>
-
-    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Mở menu điều hướng">
-      <span></span><span></span><span></span>
-    </button>
-
-    <ul class="nav__menu" id="navMenu">
-      <li><a href="#projects" class="nav__link" data-nav>Dự án</a></li>
-      <li><a href="#skills" class="nav__link" data-nav>Kỹ năng</a></li>
-      <li><a href="#about" class="nav__link" data-nav>Về tôi</a></li>
-      <li><a href="#contact" class="nav__link" data-nav>Liên hệ</a></li>
-    </ul>
-
+<header class="site-header">
+  <nav class="container nav" aria-label="Điều hướng chính">
+    <a href="#home" class="nav__brand" aria-label="Về đầu trang">Nhật Tân</a>
+    <a href="#projects">Dự án</a>
+    <a href="#about">Về tôi</a>
+    <a href="#contact">Liên hệ</a>
     <button class="theme-toggle" id="themeToggle" aria-label="Chuyển giao diện sáng / tối" title="Chuyển giao diện sáng / tối">
       <svg class="icon icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="icon icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -78,84 +66,44 @@
 </header>
 
 <main id="main">
-
-  <!-- ================= HERO ================= -->
-  <section class="hero" id="home">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <div class="track-switch" role="group" aria-label="Xem trang theo vị trí tuyển dụng">
-          <span class="track-switch__label">Bạn đang tuyển</span>
-          <button type="button" data-track="data" aria-pressed="true">Data / AI</button>
-          <button type="button" data-track="blockchain" aria-pressed="false">Blockchain</button>
-        </div>
-        <h1 class="hero__name">Nguyễn Hoàng <span class="hero__name-accent">Nhật Tân</span></h1>
-        <p class="hero__status" id="heroStatus"></p>
-        <p class="hero__headline" id="heroHeadline"></p>
-        <p class="hero__desc" id="heroIntro"></p>
-        <div class="hero__cta">
-          <a href="#projects" class="btn btn--primary">Xem dự án</a>
-          <a href="cv.html" class="btn btn--ghost" id="heroCv" target="_blank" rel="noopener">Xem CV (PDF)</a>
-        </div>
-        <ul class="hero__links" id="heroLinks" aria-label="Liên kết nhanh"></ul>
-      </div>
-      <div class="hero__visual" id="heroVisual"></div>
-      <ul class="hero__stats" id="heroStats" aria-label="Số liệu chính"></ul>
-      <dl class="quick-facts" id="quickFacts" hidden></dl>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section class="section section--alt" id="projects">
-    <div class="container">
-      <h2 class="section__title reveal">Dự án</h2>
-      <p class="section__lead reveal">Mỗi dự án đều ghi rõ phần tôi làm, kết quả đo được và cả những chỗ chưa tốt.</p>
-      <div class="case-grid" id="featuredGrid"></div>
-      <div class="more-projects">
-        <h3 class="more-projects__title reveal">Dự án khác</h3>
-        <div class="more-grid" id="moreGrid"></div>
+  <section class="hero container" id="home">
+    <h1>Nguyễn Hoàng Nhật Tân</h1>
+    <div class="hero__row">
+      <p class="hero__intro" id="heroIntro"></p>
+      <div class="hero__cta">
+        <a href="cv.html" class="btn" data-cv target="_blank" rel="noopener">Xem CV</a>
+        <a href="#contact" class="btn btn--quiet">Liên hệ</a>
       </div>
     </div>
-  </section>
-
-  <!-- ================= SKILLS ================= -->
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section__title reveal">Kỹ năng</h2>
-      <p class="section__lead reveal">Bấm vào tên dự án để xem tôi đã dùng kỹ năng đó như thế nào.</p>
-      <div class="skills__grid" id="skillsGrid"></div>
+    <!-- Chỉ hiện khi link không có ?for=... -->
+    <div class="track-switch" id="trackSwitch" role="group" aria-label="Xem theo vị trí" hidden>
+      <button type="button" data-track="data">Data / AI</button>
+      <button type="button" data-track="blockchain">Blockchain</button>
     </div>
   </section>
 
-  <!-- ================= ABOUT + EDUCATION ================= -->
-  <section class="section section--alt" id="about">
-    <div class="container">
-      <h2 class="section__title reveal">Về tôi</h2>
-      <div class="about__grid">
-        <div>
-          <div class="about__text reveal" id="aboutText"></div>
-          <div class="timeline__content reveal" id="educationContent"></div>
-        </div>
-        <div class="about__focus reveal">
-          <h3 class="about__sub">Cách tôi làm việc</h3>
-          <div id="principles"></div>
-        </div>
-      </div>
+  <section class="projects container" id="projects" aria-label="Dự án">
+    <div id="scenes"></div>
+    <p class="more" id="moreProjects"></p>
+  </section>
+
+  <section class="about container" id="about">
+    <h2>Về tôi</h2>
+    <div>
+      <p class="about__lead" id="aboutText"></p>
+      <p id="education"></p>
+      <dl class="skills" id="skills"></dl>
+      <dl class="skills" id="quickFacts" hidden></dl>
     </div>
   </section>
 
-  <!-- ================= CONTACT ================= -->
-  <section class="section" id="contact">
+  <section class="contact" id="contact">
     <div class="container">
-      <h2 class="section__title reveal">Trao đổi với tôi</h2>
-      <p class="section__lead reveal">Nếu bạn đang tìm Intern hoặc Fresher, hãy gửi email cho tôi. Tôi sẵn sàng trình bày chi tiết bất kỳ dự án nào ở trên.</p>
-      <div class="contact__grid reveal" id="contactGrid"></div>
-      <div class="contact__actions reveal">
-        <a href="cv.html" class="btn btn--primary" id="contactCv" target="_blank" rel="noopener">Xem CV (PDF)</a>
-        <button type="button" class="btn btn--ghost" id="copyEmail">Sao chép email</button>
-      </div>
+      <h2>Trao đổi với tôi nhé?</h2>
+      <a class="contact__mail" id="contactMail" href="#"></a>
+      <p class="contact__links" id="contactLinks"></p>
     </div>
   </section>
-
 </main>
 
 <!-- ================= PROJECT CASE STUDY MODAL ================= -->
@@ -181,12 +129,6 @@
   </figure>
 </div>
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <p>&copy; <span id="year"></span> Nguyễn Hoàng Nhật Tân.</p>
-    <a href="#home" class="site-footer__top">Về đầu trang <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-  </div>
-</footer>
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>

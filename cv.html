@@ -46,7 +46,7 @@
       facts.map(function (f) { return '<span>' + e(f.label) + ': ' + e(f.value) + '</span>'; }).join('') + '</div>' +
     '<h2>Giới thiệu</h2><p>' + e(t.cvSummary) + '</p>' +
     '<h2>Kỹ năng</h2><dl class="sk">' + t.skills.map(function (id) { var s = d.skills[id]; return '<dt>' + e(s.title) + '</dt><dd>' + e(s.tags.join(', ')) + '</dd>'; }).join('') + '</dl>' +
-    '<h2>Dự án</h2>' + t.projects.map(function (id) {
+    '<h2>Dự án</h2>' + t.cvProjects.map(function (id) {
       var p = d.featured.filter(function (x) { return x.id === id; })[0];
       return '<div class="p"><div class="p__top"><h3>' + e(p.cvTitle || p.title) + '</h3><span class="meta">' + e(p.badge || (p.isGroup ? 'Dự án nhóm' : 'Dự án cá nhân')) + '</span></div>' +
         '<p class="tech">' + e(p.tools.slice(0, 8).join(', ')) + '</p><ul>' + p.cvBullets.map(function (b) { return '<li>' + e(b) + '</li>'; }).join('') + '</ul></div>';

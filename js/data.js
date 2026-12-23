@@ -11,50 +11,29 @@ window.PORTFOLIO_DATA = {
 
   defaultTrack: 'data',
 
-  /* ============ HAI HƯỚNG ỨNG TUYỂN ============ */
+  /* ============ HAI HƯỚNG ỨNG TUYỂN ============
+     projects: hiện lớn trên trang · more: chỉ hiện tên · cvProjects: có trong CV */
   tracks: {
     data: {
       label: 'Data / AI',
-      status: 'Tìm vị trí Intern / Fresher · Data / AI',
-      headline: 'Biến dữ liệu thô thành công cụ người khác dùng được.',
-      intro: 'Tôi đi trọn đường từ dữ liệu đến sản phẩm: gom và làm sạch dữ liệu, chọn mô hình, đo kết quả, rồi đưa vào một dashboard bấm được. Sinh viên CNTT, Đại học Bình Dương.',
+      intro: 'Tôi biến dữ liệu thô thành công cụ người khác dùng được. Đang tìm vị trí Intern / Fresher Data / AI.',
+      about: 'Tôi thích những câu hỏi có người đang cần câu trả lời, và cố đưa mọi phân tích thành một màn hình ai cũng tự bấm, tự hiểu được.',
       cv: 'assets/cv/NguyenHoangNhatTan_CV_Data-AI.pdf',
-      projects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate', 'bdu-studenttrust'],
-      more: ['ml-iris', 'nmktdl-tableau', 'cloud-computing-aws', 'testing-cicd', 'ltweb-booking', 'mobile-banking-flutter'],
+      projects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate'],
+      more: ['bdu-studenttrust', 'cloud-computing-aws', 'testing-cicd', 'ltweb-booking'],
+      cvProjects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate', 'bdu-studenttrust'],
       skills: ['data', 'web', 'cloud', 'blockchain'],
-      proof: [
-        { value: '700.000', label: 'giao dịch Ethereum đưa vào phân tích đồ thị', project: 'ethereum-graph' },
-        { value: '77,5%', label: 'F1-score, mô hình dự báo khách quay lại', project: 'ds-quan-com' },
-        { value: '3.012', label: 'ảnh dùng cho 2 mô hình YOLOv8', project: 'ai-license-plate' },
-        { value: '72/72', label: 'test tự động pass ở đồ án tốt nghiệp', project: 'bdu-studenttrust' }
-      ],
-      about: [
-        'Tôi muốn làm việc ở chỗ dữ liệu trở thành quyết định.',
-        'Một quán ăn muốn biết vì sao khách không quay lại. Một mạng lưới có hàng trăm nghìn giao dịch mà không ai nhìn ra ví nào quan trọng. Tôi thích những câu hỏi như vậy, vì trả lời xong là có người dùng được ngay.',
-        'Nền tảng web giúp tôi không dừng ở notebook: kết quả phân tích nào tôi cũng cố đưa thành một màn hình để người không rành kỹ thuật tự bấm và tự hiểu.'
-      ],
       cvSummary: 'Sinh viên CNTT định hướng Data / AI. Đã tự làm trọn quy trình từ thu thập, làm sạch dữ liệu, xây dựng và đánh giá mô hình đến dashboard tương tác. Có nền tảng web và blockchain để đưa kết quả thành sản phẩm.'
     },
     blockchain: {
       label: 'Blockchain',
-      status: 'Tìm vị trí Intern / Fresher · Blockchain',
-      headline: 'Xây ứng dụng blockchain chứng minh được mà không lộ dữ liệu.',
-      intro: 'Đồ án tốt nghiệp của tôi là một hệ thống Zero-Knowledge hoàn chỉnh: tự viết mạch Circom, smart contract Solidity, backend NestJS và giao diện React, đã triển khai trên Sepolia. Sinh viên CNTT, Đại học Bình Dương.',
+      intro: 'Tôi xây ứng dụng blockchain chứng minh được mà không lộ dữ liệu. Đang tìm vị trí Intern / Fresher Blockchain.',
+      about: 'Tôi quan tâm đến phần khó của blockchain: giữ riêng tư, kiểm chứng được, mà người dùng bình thường vẫn dùng dễ dàng.',
       cv: 'assets/cv/NguyenHoangNhatTan_CV_Blockchain.pdf',
-      projects: ['bdu-studenttrust', 'ethereum-graph', 'testing-cicd', 'ds-quan-com'],
-      more: ['cloud-computing-aws', 'tnpt-enumeration', 'cd1-order-system', 'ltweb-booking', 'ai-license-plate', 'mobile-banking-flutter'],
+      projects: ['bdu-studenttrust', 'ethereum-graph'],
+      more: ['testing-cicd', 'ds-quan-com', 'cloud-computing-aws', 'ltweb-booking'],
+      cvProjects: ['bdu-studenttrust', 'ethereum-graph', 'testing-cicd', 'ds-quan-com'],
       skills: ['blockchain', 'web', 'cloud', 'data'],
-      proof: [
-        { value: '9', label: 'smart contract trên Sepolia, xem được trên Etherscan', project: 'bdu-studenttrust' },
-        { value: '3', label: 'mạch Zero-Knowledge viết bằng Circom', project: 'bdu-studenttrust' },
-        { value: '72/72', label: 'test pass, 41 test dùng proof Groth16 thật', project: 'bdu-studenttrust' },
-        { value: '700.000', label: 'giao dịch Ethereum đưa vào phân tích đồ thị', project: 'ethereum-graph' }
-      ],
-      about: [
-        'Tôi quan tâm đến phần khó của blockchain: riêng tư, kiểm chứng và trải nghiệm người dùng.',
-        'Đồ án của tôi bắt đầu từ một chuyện rất đời thường: sinh viên phải nộp cả bảng điểm chỉ để chứng minh mình đủ điều kiện. Tôi dùng Zero-Knowledge Proof để bên xác minh chỉ nhận đúng một kết luận, còn người dùng không cần cài ví hay trả phí gas.',
-        'Tôi cũng nhìn blockchain từ phía dữ liệu, qua dự án phân tích đồ thị 700.000 giao dịch Ethereum để tìm ví có ảnh hưởng và giao dịch bất thường.'
-      ],
       cvSummary: 'Sinh viên CNTT định hướng Blockchain. Đã tự xây một hệ thống Zero-Knowledge Proof end-to-end: mạch Circom, smart contract Solidity trên Sepolia, backend NestJS và giao diện React. Chú trọng kiểm thử các tình huống tấn công và bảo vệ dữ liệu người dùng.'
     }
   },
@@ -65,13 +44,6 @@ window.PORTFOLIO_DATA = {
     { label: 'Khu vực', value: '' },            // TODO: vd 'TP.HCM / Bình Dương / Remote'
     { label: 'Hình thức', value: '' },          // TODO: vd 'Full-time'
     { label: 'Tiếng Anh', value: '' }           // TODO: vd 'Đọc tài liệu kỹ thuật tốt'
-  ],
-
-  /* Cách làm việc — mỗi ý đều có dự án chứng minh */
-  principles: [
-    { title: 'Kiểm thử cả đường đi xấu', desc: 'Proof hết hạn, bị sao chép, phát lại hay đã thu hồi đều có test riêng trong đồ án.', project: 'bdu-studenttrust' },
-    { title: 'Nói rõ giới hạn', desc: 'Mỗi dự án đều ghi phần chưa tốt và bước tiếp theo, không chỉ khoe kết quả.', project: 'ds-quan-com' },
-    { title: 'Làm tới khi dùng được', desc: 'Phân tích xong thì dựng thành dashboard để người khác tự khám phá.', project: 'ethereum-graph' }
   ],
 
   /* ============ KỸ NĂNG ============ */
@@ -106,6 +78,9 @@ window.PORTFOLIO_DATA = {
   featured: [
     {
       id: 'ethereum-graph',
+      hook: 'Mỗi chấm là một ví, mỗi đường nối là giao dịch giữa hai ví.',
+      stat: { value: '700.000', label: 'giao dịch được phân tích' },
+      scene: 'assets/img/ethereum-graph/scene.webp',
       shortTitle: 'Đồ thị Ethereum',
       roleShort: 'Cá nhân · Dữ liệu → đồ thị → dashboard',
       facts: ['700.000 giao dịch, 9.497 block', 'PageRank, cộng đồng, bất thường', 'Dashboard lọc theo block'],
@@ -144,6 +119,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'bdu-studenttrust',
+      hook: 'Sinh viên gửi một bằng chứng Zero-Knowledge. Bên xác minh chỉ nhận kết luận.',
+      stat: { value: '9', label: 'smart contract trên Sepolia' },
+      scene: 'proof', // hình vẽ bằng HTML trong main.js
       shortTitle: 'BDU StudentTrust',
       roleShort: 'Cá nhân · Toàn bộ hệ thống',
       facts: ['9 smart contract trên Sepolia', '72/72 test tự động pass', 'Sinh proof trong 1,3–5,4 giây'],
@@ -195,6 +173,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'ds-quan-com',
+      hook: 'Giúp chủ quán ăn thấy yếu tố nào liên quan đến việc khách quay lại.',
+      stat: { value: '77,5%', label: 'F1-score trên 138 mẫu kiểm thử' },
+      scene: 'assets/img/ds-quan-com/scene.webp',
       shortTitle: 'Dashboard quán ăn',
       roleShort: 'Cá nhân · Khảo sát → mô hình → dashboard',
       facts: ['F1 77,5% · Accuracy 71%', '552 phản hồi khảo sát', 'Tự cài Logistic Regression'],
@@ -231,6 +212,9 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'ai-license-plate',
+      hook: 'Hai mô hình YOLOv8: một tìm biển số trong ảnh, một đọc từng ký tự.',
+      stat: { value: '3.012', label: 'ảnh dữ liệu' },
+      scene: 'assets/img/ai-license-plate/scene.webp',
       shortTitle: 'Nhận diện biển số',
       roleShort: 'Cá nhân · Dữ liệu, huấn luyện, thử nghiệm',
       facts: ['3.012 ảnh, 2 mô hình YOLOv8', 'Phát hiện nhiều xe trong một ảnh'],
