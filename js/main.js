@@ -55,6 +55,19 @@
     navToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
+  function closeNav(returnFocus) {
+    if (!navMenu.classList.contains('is-open')) return;
+    navMenu.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    if (returnFocus) navToggle.focus();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav(true);
+  });
+  document.addEventListener('click', function (e) {
+    if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) closeNav(false);
+  });
+
   Array.prototype.forEach.call(navMenu.querySelectorAll('[data-nav]'), function (link) {
     link.addEventListener('click', function () {
       navMenu.classList.remove('is-open');
@@ -88,8 +101,11 @@
      --------------------------------------------------------- */
   var revealObserver = ('IntersectionObserver' in window)
     ? new IntersectionObserver(function (entries) {
+        var n = 0;
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
+            // stagger items revealed in the same batch (hero keeps its CSS-defined delays)
+            if (!entry.target.closest('.hero')) entry.target.style.setProperty('--d', Math.min(n++, 6) * 70 + 'ms');
             entry.target.classList.add('is-visible');
             revealObserver.unobserve(entry.target);
           }
@@ -127,259 +143,245 @@
   }
 
   /* ---------------------------------------------------------
-     Hero
+     Track: one site, two audiences (?for=data | ?for=blockchain)
      --------------------------------------------------------- */
-  var heroIntro = document.getElementById('heroIntro');
-  if (heroIntro && data.identity) heroIntro.textContent = data.identity.intro;
+  var ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var ARROW_UR = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 
-  var typewriterEl = document.getElementById('typewriter');
-  var roles = (data.identity && data.identity.roles && data.identity.roles.length) ? data.identity.roles : ['Developer'];
-
-  (function typewriter() {
-    if (!typewriterEl) return;
-    var roleIndex = 0, charIndex = 0, deleting = false;
-
-    function tick() {
-      var current = roles[roleIndex];
-      if (!deleting) {
-        charIndex++;
-        typewriterEl.textContent = current.slice(0, charIndex);
-        if (charIndex === current.length) {
-          deleting = true;
-          return setTimeout(tick, 1700);
-        }
-      } else {
-        charIndex--;
-        typewriterEl.textContent = current.slice(0, charIndex);
-        if (charIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-        }
-      }
-      setTimeout(tick, deleting ? 30 : 60);
-    }
-    tick();
+  var tracks = data.tracks || {};
+  var featured = data.featured || [];
+  var moreProjects = data.moreProjects || [];
+  var trackId = (function () {
+    var id = new URLSearchParams(location.search).get('for');
+    return Object.prototype.hasOwnProperty.call(tracks, id) ? id : data.defaultTrack;
   })();
 
-  /* ---------------------------------------------------------
-     About
-     --------------------------------------------------------- */
-  var aboutText = document.getElementById('aboutText');
-  if (aboutText && data.about) {
-    aboutText.innerHTML = data.about.paragraphs.map(function (p) {
-      return '<p>' + escapeHtml(p) + '</p>';
+  function $(id) { return document.getElementById(id); }
+  function findProject(id) { return featured.filter(function (p) { return p.id === id; })[0]; }
+  function findMore(id) { return moreProjects.filter(function (p) { return p.id === id; })[0]; }
+  function tagsHtml(list, cls) {
+    return (list || []).map(function (t) { return '<span class="tag' + (cls || '') + '">' + escapeHtml(t) + '</span>'; }).join('');
+  }
+  function extLink(url, label, cls) {
+    return url ? '<a class="' + cls + '" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">' + label + ' ' + ARROW_UR + '</a>' : '';
+  }
+  // Source / demo links: shown only when the project has them
+  function projectLinks(p) {
+    var html = extLink(p.demo, 'Bản chạy thử', 'hero__link') + extLink(p.repo, 'Mã nguồn', 'hero__link');
+    return html ? '<div class="project-links">' + html + '</div>' : '';
+  }
+
+  function fitClass(p) { return p.coverFit === 'contain' ? ' class="is-contain"' : ''; }
+
+  function renderHero(t) {
+    $('heroStatus').textContent = t.status;
+    $('heroHeadline').textContent = t.headline;
+    $('heroIntro').textContent = t.intro;
+    $('heroCv').href = t.cv;
+    $('contactCv').href = t.cv;
+
+    var c = data.contact || {};
+    $('heroLinks').innerHTML = [extLink(c.github, 'GitHub', 'hero__link'), extLink(c.linkedin, 'LinkedIn', 'hero__link')]
+      .filter(Boolean).map(function (h) { return '<li>' + h + '</li>'; }).join('');
+
+    var lead = findProject(t.projects[0]);
+    $('heroVisual').innerHTML =
+      '<a class="lead-shot" href="#du-an/' + lead.id + '" data-project-id="' + lead.id + '">' +
+        '<img' + fitClass(lead) + ' src="' + lead.cover + '" alt="' + escapeHtml(lead.coverAlt) + '" decoding="async">' +
+        '<span class="lead-shot__cap"><span class="lead-shot__cat">' + escapeHtml(lead.badge || lead.category) + '</span>' +
+        '<strong>' + escapeHtml(lead.title) + '</strong><span class="lead-shot__go">Xem dự án ' + ARROW + '</span></span>' +
+      '</a>';
+
+    $('heroStats').innerHTML = t.proof.map(function (p) {
+      return '<li><a class="proof" href="#du-an/' + p.project + '" data-project-id="' + p.project + '">' +
+        '<span class="proof__value">' + escapeHtml(p.value) + '</span><span class="proof__label">' + escapeHtml(p.label) + '</span></a></li>';
     }).join('');
   }
 
-  var aboutFocus = document.getElementById('aboutFocus');
-  if (aboutFocus && data.about && data.about.focus) {
-    aboutFocus.innerHTML = data.about.focus.map(function (f) {
-      return '<div class="focus-item"><span class="focus-item__label">' + escapeHtml(f.label) +
-             '</span><span class="focus-item__value">' + escapeHtml(f.value) + '</span></div>';
-    }).join('');
+  function caseCardHtml(p, i) {
+    var lead = i === 0;
+    return (
+      '<article class="case-card' + (lead ? ' case-card--lead' : '') + ' reveal">' +
+        '<a class="case-card__media" href="#du-an/' + p.id + '" data-project-id="' + p.id + '" tabindex="-1" aria-hidden="true">' +
+          '<img' + fitClass(p) + ' src="' + p.cover + '" alt="" loading="lazy">' +
+        '</a>' +
+        '<div class="case-card__body">' +
+          '<span class="case-card__category">' + escapeHtml(p.category) + '</span>' +
+          '<h3 class="case-card__title">' + escapeHtml(p.title) + '</h3>' +
+          (p.roleShort ? '<p class="card-role">' + escapeHtml(p.roleShort) + '</p>' : '') +
+          '<p class="case-card__summary">' + escapeHtml(p.summary) + '</p>' +
+          '<ul class="fact-list">' + (p.facts || []).map(function (f) { return '<li>' + escapeHtml(f) + '</li>'; }).join('') + '</ul>' +
+          '<div class="case-card__tags">' + tagsHtml(p.tools.slice(0, 5)) + '</div>' +
+          projectLinks(p) +
+          '<a class="case-card__link" href="#du-an/' + p.id + '" data-project-id="' + p.id + '" aria-label="Xem cách làm: ' + escapeHtml(p.title) + '">Xem cách làm ' + ARROW + '</a>' +
+        '</div>' +
+      '</article>'
+    );
   }
 
-  /* ---------------------------------------------------------
-     Skills
-     --------------------------------------------------------- */
-  var techIcons = [
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg>',
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8 13 13.7l-3-3L4 16.7"/></svg>',
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>',
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>'
-  ];
-  var proIcons = [
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2v10l6 3"/></svg>',
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><circle cx="19" cy="8" r="3"/></svg>',
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>'
-  ];
-
-  var techGrid = document.getElementById('skillsTechnical');
-  if (techGrid && data.skills) {
-    techGrid.innerHTML = data.skills.technical.map(function (s, i) {
-      return (
-        '<div class="skill-card reveal">' +
-          '<div class="skill-card__icon">' + (techIcons[i % techIcons.length]) + '</div>' +
-          '<h4 class="skill-card__title">' + escapeHtml(s.title) + '</h4>' +
-          '<p class="skill-card__desc">' + escapeHtml(s.desc) + '</p>' +
-          '<div class="skill-card__tags">' +
-            s.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
+  function moreCardHtml(id) {
+    var full = findProject(id), p = full || findMore(id);
+    return '<div class="more-card reveal">' +
+      '<span class="more-card__category">' + escapeHtml(p.category) + '</span>' +
+      '<h4 class="more-card__title">' + escapeHtml(p.title) + '</h4>' +
+      '<p class="more-card__desc">' + escapeHtml(p.oneLiner || p.summary) + '</p>' +
+      '<div class="more-card__tags">' + tagsHtml((p.tech || p.tools).slice(0, 4), ' tag--sm') + '</div>' +
+      (full ? '<a class="case-card__link" href="#du-an/' + id + '" data-project-id="' + id + '" aria-label="Xem cách làm: ' + escapeHtml(p.title) + '">Xem cách làm ' + ARROW + '</a>' : '') +
+      projectLinks(p) +
+    '</div>';
   }
 
-  var proGrid = document.getElementById('skillsProfessional');
-  if (proGrid && data.skills) {
-    proGrid.innerHTML = data.skills.professional.map(function (s, i) {
-      return (
-        '<div class="skill-card skill-card--pro reveal">' +
-          '<div class="skill-card__icon skill-card__icon--pro">' + (proIcons[i % proIcons.length]) + '</div>' +
-          '<h4 class="skill-card__title">' + escapeHtml(s.title) + '</h4>' +
-          '<p class="skill-card__desc">' + escapeHtml(s.desc) + '</p>' +
-        '</div>'
-      );
-    }).join('');
+  function skillCardHtml(id, i) {
+    var s = data.skills[id];
+    return '<div class="skill-card' + (i === 0 ? ' skill-card--main' : '') + ' reveal">' +
+      '<h3 class="skill-card__title">' + escapeHtml(s.title) + (i === 0 ? ' <span class="skill-card__flag">Thế mạnh chính</span>' : '') + '</h3>' +
+      '<p class="skill-card__desc">' + escapeHtml(s.desc) + '</p>' +
+      '<div class="skill-card__tags">' + tagsHtml(s.tags) + '</div>' +
+      '<div class="skill-card__used"><span class="skill-card__used-label">Đã dùng trong</span>' +
+        s.usedIn.map(function (pid) {
+          return '<a class="used-chip" href="#du-an/' + pid + '" data-project-id="' + pid + '">' + escapeHtml(findProject(pid).shortTitle) + '</a>';
+        }).join('') +
+      '</div></div>';
   }
 
-  /* ---------------------------------------------------------
-     Featured project case-study cards
-     --------------------------------------------------------- */
-  var featuredGrid = document.getElementById('featuredGrid');
-  var featured = data.featured || [];
-
-  if (featuredGrid) {
-    featuredGrid.innerHTML = featured.map(function (p) {
-      return (
-        '<article class="case-card reveal">' +
-          '<button class="case-card__media" type="button" data-project-id="' + p.id + '" aria-label="Xem chi tiết: ' + escapeHtml(p.title) + '">' +
-            '<img src="' + p.cover + '" alt="' + escapeHtml(p.coverAlt || p.title) + '" loading="lazy">' +
-          '</button>' +
-          '<div class="case-card__body">' +
-            '<span class="case-card__category">' + escapeHtml(p.category) + '</span>' +
-            '<h3 class="case-card__title">' + escapeHtml(p.title) + '</h3>' +
-            '<p class="case-card__summary">' + escapeHtml(p.summary) + '</p>' +
-            '<div class="case-card__tags">' +
-              p.tools.slice(0, 4).map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') +
-            '</div>' +
-            '<button class="case-card__link" type="button" data-project-id="' + p.id + '">' +
-              'Xem chi tiết dự án ' +
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
-            '</button>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    Array.prototype.forEach.call(featuredGrid.querySelectorAll('[data-project-id]'), function (btn) {
-      btn.addEventListener('click', function () {
-        openProjectModal(btn.getAttribute('data-project-id'));
-      });
+  function renderTrack() {
+    var t = tracks[trackId];
+    document.title = data.identity.name + ' — ' + t.label;
+    renderHero(t);
+    $('featuredGrid').innerHTML = t.projects.map(findProject).map(caseCardHtml).join('');
+    $('moreGrid').innerHTML = t.more.map(moreCardHtml).join('');
+    $('skillsGrid').innerHTML = t.skills.map(skillCardHtml).join('');
+    $('aboutText').innerHTML = t.about.map(function (p) { return '<p>' + escapeHtml(p) + '</p>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-track]'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-track') === trackId));
     });
-    observeReveals(featuredGrid);
+    observeReveals(document);
   }
 
-  /* ---------------------------------------------------------
-     Hero evidence collage — clickable, opens the related case study
-     --------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.evidence-stack__item'), function (btn) {
-    btn.addEventListener('click', function () {
-      openProjectModal(btn.getAttribute('data-project-id'));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-track]'), function (b) {
+    b.addEventListener('click', function () {
+      trackId = b.getAttribute('data-track');
+      try { history.replaceState(null, '', '?for=' + trackId); } catch (e) { /* file:// */ }
+      renderTrack();
     });
   });
 
-  /* ---------------------------------------------------------
-     Secondary "more projects" compact grid (collapsed by default)
-     --------------------------------------------------------- */
-  var moreGrid = document.getElementById('moreGrid');
-  var moreToggle = document.getElementById('moreToggle');
-  var moreProjects = data.moreProjects || [];
-  var MORE_VISIBLE_COUNT = 6;
+  // Quick facts recruiters ask first: empty values stay hidden
+  var facts = (data.quickFacts || []).filter(function (f) { return f.value; });
+  $('quickFacts').hidden = !facts.length;
+  $('quickFacts').innerHTML = facts.map(function (f) {
+    return '<div><dt>' + escapeHtml(f.label) + '</dt><dd>' + escapeHtml(f.value) + '</dd></div>';
+  }).join('');
 
-  if (moreGrid) {
-    moreGrid.innerHTML = moreProjects.map(function (p, i) {
-      return (
-        '<div class="more-card reveal' + (i >= MORE_VISIBLE_COUNT ? ' more-card--extra' : '') + '">' +
-          '<span class="more-card__category">' + escapeHtml(p.category) + '</span>' +
-          '<h4 class="more-card__title">' + escapeHtml(p.title) + '</h4>' +
-          '<p class="more-card__desc">' + escapeHtml(p.oneLiner) + '</p>' +
-          '<div class="more-card__tags">' +
-            (p.tech || []).map(function (t) { return '<span class="tag tag--sm">' + escapeHtml(t) + '</span>'; }).join('') +
-          '</div>' +
-        '</div>'
-      );
-    }).join('');
-    observeReveals(moreGrid);
+  $('principles').innerHTML = (data.principles || []).map(function (f) {
+    return '<div class="focus-item"><strong class="focus-item__value">' + escapeHtml(f.title) + '</strong><p>' + escapeHtml(f.desc) +
+      ' <a href="#du-an/' + f.project + '" data-project-id="' + f.project + '">Xem ở ' + escapeHtml(findProject(f.project).shortTitle) + '</a></p></div>';
+  }).join('');
 
-    var extraCount = moreProjects.length - MORE_VISIBLE_COUNT;
-    if (moreToggle && extraCount > 0) {
-      moreToggle.hidden = false;
-      moreToggle.textContent = 'Xem thêm ' + extraCount + ' dự án khác';
-      moreToggle.addEventListener('click', function () {
-        var expanded = moreGrid.classList.toggle('is-expanded');
-        moreToggle.textContent = expanded ? 'Thu gọn' : 'Xem thêm ' + extraCount + ' dự án khác';
-        moreToggle.setAttribute('aria-expanded', String(expanded));
-      });
-    }
-  }
+  renderTrack();
 
   /* ---------------------------------------------------------
-     Project detail modal (rich case-study structure)
+     Project detail — every project has its own link: #du-an/<id>
      --------------------------------------------------------- */
-  var modal = document.getElementById('projectModal');
-  var modalBody = document.getElementById('modalBody');
+  var modal = $('projectModal');
+  var modalBody = $('modalBody');
   var lastFocusedEl = null;
+  var openedInPage = false; // opened by a click here (Back closes it) vs. by a shared link
 
-  function findProject(id) {
-    return featured.filter(function (p) { return p.id === id; })[0];
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-project-id]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    lastFocusedEl = a;
+    openedInPage = true;
+  });
+
+  function syncProjectFromHash() {
+    var m = /^#du-an\/([\w-]+)$/.exec(location.hash);
+    var p = m && findProject(m[1]);
+    if (p) openProjectModal(p);
+    else if (!modal.hidden) hideProjectModal();
   }
+  window.addEventListener('hashchange', syncProjectFromHash);
 
-  function openProjectModal(id) {
-    var p = findProject(id);
-    if (!p) return;
+  function section(title, html) { return html ? '<div class="modal__section"><h4>' + title + '</h4>' + html + '</div>' : ''; }
+  function para(s) { return s ? '<p>' + escapeHtml(s) + '</p>' : ''; }
 
-    var teamHtml = (p.isGroup && p.team && p.team.length) ?
-      '<div class="modal__section"><h4>Nhóm thực hiện</h4><ul>' +
-        p.team.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') +
-      '</ul></div>' : '';
-
-    var galleryHtml = (p.gallery && p.gallery.length) ?
-      '<div class="modal__gallery">' +
-        p.gallery.map(function (g) {
-          return '<figure class="modal__gallery-item">' +
-            '<button type="button" data-lightbox-src="' + g.src + '" data-lightbox-caption="' + escapeHtml(g.caption) + '" aria-label="Phóng to: ' + escapeHtml(g.caption) + '">' +
-              '<img src="' + g.src + '" alt="' + escapeHtml(g.caption) + '" loading="lazy">' +
-            '</button>' +
-            '<figcaption>' + escapeHtml(g.caption) + '</figcaption>' +
-          '</figure>';
-        }).join('') +
-      '</div>' : '';
+  function openProjectModal(p) {
+    var gallery = (p.gallery || []).map(function (g) {
+      return '<figure class="modal__gallery-item">' +
+        '<button type="button" data-lightbox-src="' + g.src + '" data-lightbox-caption="' + escapeHtml(g.caption) + '" aria-label="Phóng to: ' + escapeHtml(g.caption) + '">' +
+          '<img src="' + g.src + '" alt="' + escapeHtml(g.caption) + '" loading="lazy">' +
+        '</button><figcaption>' + escapeHtml(g.caption) + '</figcaption></figure>';
+    }).join('');
+    var verify = (p.verifyLinks || []).map(function (v) {
+      return '<li><a href="' + escapeHtml(v.url) + '" target="_blank" rel="noopener"><span>' + escapeHtml(v.label) + '</span>' + ARROW_UR + '</a></li>';
+    }).join('');
 
     modalBody.innerHTML =
       '<button type="button" class="modal__cover" data-lightbox-src="' + p.cover + '" data-lightbox-caption="' + escapeHtml(p.coverAlt || p.title) + '" aria-label="Phóng to ảnh chính">' +
         '<img src="' + p.cover + '" alt="' + escapeHtml(p.coverAlt || p.title) + '">' +
       '</button>' +
       '<div class="modal__content">' +
-      '<p class="modal__category">' + escapeHtml(p.category) + '</p>' +
-      '<h3 class="modal__title" id="modalTitle">' + escapeHtml(p.title) + '</h3>' +
-      '<div class="modal__meta">' +
-        '<span><strong>Hình thức:</strong> ' + (p.isGroup ? 'Dự án nhóm' : 'Dự án cá nhân') + '</span>' +
-      '</div>' +
-
-      '<div class="modal__section"><h4>Vấn đề</h4><p>' + escapeHtml(p.problem) + '</p></div>' +
-      '<div class="modal__section"><h4>Cách tiếp cận</h4><p>' + escapeHtml(p.approach) + '</p></div>' +
-      '<div class="modal__section"><h4>Vai trò của tôi</h4><p>' + escapeHtml(p.role) + '</p></div>' +
-      teamHtml +
-      '<div class="modal__section"><h4>Công cụ & Công nghệ</h4><div class="modal__tags">' +
-        p.tools.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') +
-      '</div></div>' +
-      '<div class="modal__section"><h4>Quy trình thực hiện</h4><ol class="modal__process">' +
-        p.process.map(function (step) { return '<li>' + escapeHtml(step) + '</li>'; }).join('') +
-      '</ol></div>' +
-      '<div class="modal__section"><h4>Kết quả</h4><p>' + escapeHtml(p.result) + '</p></div>' +
-      '<div class="modal__section"><h4>Điều tôi học được</h4><p>' + escapeHtml(p.learned) + '</p></div>' +
-
-      (galleryHtml ? '<div class="modal__section"><h4>Hình ảnh minh chứng</h4>' + galleryHtml + '</div>' : '') +
+        '<p class="modal__category">' + escapeHtml(p.category) + '</p>' +
+        '<h3 class="modal__title" id="modalTitle">' + escapeHtml(p.title) + '</h3>' +
+        '<div class="modal__overview">' +
+          (p.roleShort ? '<span class="modal__pill modal__pill--role">' + escapeHtml(p.roleShort) + '</span>' : '') +
+          (p.facts || []).map(function (f) { return '<span class="modal__pill modal__pill--fact">' + escapeHtml(f) + '</span>'; }).join('') +
+        '</div>' +
+        '<p class="modal__summary">' + escapeHtml(p.summary) + '</p>' +
+        '<div class="modal__actions">' + projectLinks(p) +
+          '<button type="button" class="more-projects__toggle" id="copyProjectLink">Sao chép link dự án</button></div>' +
+        section('Vấn đề', para(p.problem)) +
+        section('Cách giải quyết', para(p.approach)) +
+        section('Phần tôi làm', para(p.role)) +
+        section('Kết quả', para(p.result)) +
+        section('Kiểm chứng trên Etherscan', verify && '<ul class="modal__verify-list">' + verify + '</ul>') +
+        section('Hình ảnh', gallery && '<div class="modal__gallery">' + gallery + '</div>') +
+        section('Các bước chính', '<ol class="modal__process">' + p.process.map(function (s) { return '<li>' + escapeHtml(s) + '</li>'; }).join('') + '</ol>') +
+        section('Giới hạn và bước tiếp theo', para(p.limits)) +
+        section('Điều tôi học được', para(p.learned)) +
+        section('Công nghệ', '<div class="modal__tags">' + tagsHtml(p.tools) + '</div>') +
+        (p.isGroup ? section('Nhóm thực hiện', para(p.team.join(', '))) : '') +
       '</div>';
 
-    lastFocusedEl = document.activeElement;
+    $('copyProjectLink').addEventListener('click', function () {
+      copyText(location.href, this, 'Đã sao chép link');
+    });
+
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     modal.querySelector('.modal__close').focus();
     modal.querySelector('.modal__panel').scrollTop = 0;
   }
 
-  function closeProjectModal() {
+  function hideProjectModal() {
     modal.hidden = true;
     document.body.style.overflow = '';
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+    openedInPage = false;
+    if (lastFocusedEl && lastFocusedEl.isConnected) lastFocusedEl.focus({ preventScroll: true });
+  }
+
+  function closeProjectModal() {
+    if (openedInPage) { history.back(); return; } // hashchange hides it
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// */ }
+    hideProjectModal();
   }
 
   Array.prototype.forEach.call(document.querySelectorAll('[data-close-modal]'), function (btn) {
     btn.addEventListener('click', closeProjectModal);
   });
+
+  function copyText(text, btn, okLabel) {
+    var original = btn.dataset.label || (btn.dataset.label = btn.textContent);
+    function done(ok) {
+      btn.textContent = ok ? okLabel : 'Không sao chép được';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () { btn.textContent = original; }, 2400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } else done(false);
+  }
 
   /* ---------------------------------------------------------
      Image lightbox — click any evidence photo to view full-size
@@ -414,6 +416,22 @@
     btn.addEventListener('click', closeLightbox);
   });
 
+  // Keep Tab focus inside the topmost open dialog (lightbox over modal)
+  function trapTab(e, container) {
+    var focusables = container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    focusables = Array.prototype.filter.call(focusables, function (n) { return n.offsetParent !== null || n === document.activeElement; });
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (!container.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    if (!lightbox.hidden) trapTab(e, lightbox);
+    else if (!modal.hidden) trapTab(e, modal);
+  });
+
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (!lightbox.hidden) { closeLightbox(); return; }
@@ -421,7 +439,7 @@
   });
 
   /* ---------------------------------------------------------
-     Education / Achievements
+     Education
      --------------------------------------------------------- */
   var educationContent = document.getElementById('educationContent');
   if (educationContent && data.education) {
@@ -430,13 +448,6 @@
       '<h3>' + escapeHtml(e.degree) + '</h3>' +
       '<p class="timeline__meta">' + escapeHtml(e.school) + ' · ' + escapeHtml(e.faculty) + ' — ' + escapeHtml(e.status) + '</p>' +
       '<p>' + escapeHtml(e.note) + '</p>';
-  }
-
-  var achievementsList = document.getElementById('achievementsList');
-  if (achievementsList && data.achievements) {
-    achievementsList.innerHTML = data.achievements.map(function (a) {
-      return '<li>' + escapeHtml(a) + '</li>';
-    }).join('');
   }
 
   /* ---------------------------------------------------------
@@ -455,7 +466,7 @@
       '</a>'
     );
 
-    cards.push(contactPlaceholderCard('LinkedIn', c.linkedin, 'Xem hồ sơ LinkedIn',
+    cards.push(contactPlaceholderCard('LinkedIn', c.linkedin, 'Kết nối trên LinkedIn',
       '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>'));
 
     cards.push(contactPlaceholderCard('GitHub', c.github, 'github.com/nhattannn222',
@@ -472,19 +483,21 @@
         '<span class="contact__value">' + escapeHtml(displayText) + '</span>' +
       '</a>';
     }
-    return '<div class="contact__card contact__card--placeholder">' +
-      '<span class="contact__icon">' + icon + '</span>' +
-      '<span class="contact__label">' + escapeHtml(label) + '</span>' +
-      '<span class="contact__value contact__value--muted">Sẽ cập nhật</span>' +
-    '</div>';
+    return ''; // no URL yet: hide the card rather than show an "unfinished" placeholder
   }
 
+  /* Copy email */
+  document.getElementById('copyEmail').addEventListener('click', function () {
+    copyText(data.contact.email, this, 'Đã sao chép email');
+  });
+
   /* ---------------------------------------------------------
-     Footer year + initial reveal scan
+     Footer year, reveal scan, open a project if the link points to one
      --------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   observeReveals(document);
+  syncProjectFromHash();
 
 })();

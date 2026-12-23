@@ -1,110 +1,263 @@
 /**
  * Portfolio content — Nguyễn Hoàng Nhật Tân
- * Biên soạn từ các dự án/đồ án thực tế trong quá trình học tập.
- * Không chứa điểm số / GPA — nội dung tập trung vào năng lực và bằng chứng thực tế.
+ * Mọi con số ở đây đều lấy từ báo cáo dự án; chỉ thêm số nào giải thích được khi phỏng vấn.
+ * Không chứa điểm số / GPA.
+ *
+ * Trang có 2 bản, cùng một dữ liệu:  ?for=data  (Data / AI)  và  ?for=blockchain
  */
 window.PORTFOLIO_DATA = {
 
-  identity: {
-    name: 'Nguyễn Hoàng Nhật Tân',
-    roles: ['Front-end Developer', 'Data & AI Enthusiast', 'Người thích xây sản phẩm thật'],
-    intro: 'Sinh viên Công nghệ Thông tin tại Đại học Bình Dương, tập trung phát triển web front-end và khám phá khoa học dữ liệu. Tôi thích biến những vấn đề thực tế thành sản phẩm hoạt động được — có giao diện dùng thật, dữ liệu thật và kết quả đo lường được, thay vì chỉ dừng ở lý thuyết.'
+  identity: { name: 'Nguyễn Hoàng Nhật Tân' },
+
+  defaultTrack: 'data',
+
+  /* ============ HAI HƯỚNG ỨNG TUYỂN ============ */
+  tracks: {
+    data: {
+      label: 'Data / AI',
+      status: 'Tìm vị trí Intern / Fresher · Data / AI',
+      headline: 'Biến dữ liệu thô thành công cụ người khác dùng được.',
+      intro: 'Tôi đi trọn đường từ dữ liệu đến sản phẩm: gom và làm sạch dữ liệu, chọn mô hình, đo kết quả, rồi đưa vào một dashboard bấm được. Sinh viên CNTT, Đại học Bình Dương.',
+      cv: 'assets/cv/NguyenHoangNhatTan_CV_Data-AI.pdf',
+      projects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate', 'bdu-studenttrust'],
+      more: ['ml-iris', 'nmktdl-tableau', 'cloud-computing-aws', 'testing-cicd', 'ltweb-booking', 'mobile-banking-flutter'],
+      skills: ['data', 'web', 'cloud', 'blockchain'],
+      proof: [
+        { value: '700.000', label: 'giao dịch Ethereum đưa vào phân tích đồ thị', project: 'ethereum-graph' },
+        { value: '77,5%', label: 'F1-score, mô hình dự báo khách quay lại', project: 'ds-quan-com' },
+        { value: '3.012', label: 'ảnh dùng cho 2 mô hình YOLOv8', project: 'ai-license-plate' },
+        { value: '72/72', label: 'test tự động pass ở đồ án tốt nghiệp', project: 'bdu-studenttrust' }
+      ],
+      about: [
+        'Tôi muốn làm việc ở chỗ dữ liệu trở thành quyết định.',
+        'Một quán ăn muốn biết vì sao khách không quay lại. Một mạng lưới có hàng trăm nghìn giao dịch mà không ai nhìn ra ví nào quan trọng. Tôi thích những câu hỏi như vậy, vì trả lời xong là có người dùng được ngay.',
+        'Nền tảng web giúp tôi không dừng ở notebook: kết quả phân tích nào tôi cũng cố đưa thành một màn hình để người không rành kỹ thuật tự bấm và tự hiểu.'
+      ],
+      cvSummary: 'Sinh viên CNTT định hướng Data / AI. Đã tự làm trọn quy trình từ thu thập, làm sạch dữ liệu, xây dựng và đánh giá mô hình đến dashboard tương tác. Có nền tảng web và blockchain để đưa kết quả thành sản phẩm.'
+    },
+    blockchain: {
+      label: 'Blockchain',
+      status: 'Tìm vị trí Intern / Fresher · Blockchain',
+      headline: 'Xây ứng dụng blockchain chứng minh được mà không lộ dữ liệu.',
+      intro: 'Đồ án tốt nghiệp của tôi là một hệ thống Zero-Knowledge hoàn chỉnh: tự viết mạch Circom, smart contract Solidity, backend NestJS và giao diện React, đã triển khai trên Sepolia. Sinh viên CNTT, Đại học Bình Dương.',
+      cv: 'assets/cv/NguyenHoangNhatTan_CV_Blockchain.pdf',
+      projects: ['bdu-studenttrust', 'ethereum-graph', 'testing-cicd', 'ds-quan-com'],
+      more: ['cloud-computing-aws', 'tnpt-enumeration', 'cd1-order-system', 'ltweb-booking', 'ai-license-plate', 'mobile-banking-flutter'],
+      skills: ['blockchain', 'web', 'cloud', 'data'],
+      proof: [
+        { value: '9', label: 'smart contract trên Sepolia, xem được trên Etherscan', project: 'bdu-studenttrust' },
+        { value: '3', label: 'mạch Zero-Knowledge viết bằng Circom', project: 'bdu-studenttrust' },
+        { value: '72/72', label: 'test pass, 41 test dùng proof Groth16 thật', project: 'bdu-studenttrust' },
+        { value: '700.000', label: 'giao dịch Ethereum đưa vào phân tích đồ thị', project: 'ethereum-graph' }
+      ],
+      about: [
+        'Tôi quan tâm đến phần khó của blockchain: riêng tư, kiểm chứng và trải nghiệm người dùng.',
+        'Đồ án của tôi bắt đầu từ một chuyện rất đời thường: sinh viên phải nộp cả bảng điểm chỉ để chứng minh mình đủ điều kiện. Tôi dùng Zero-Knowledge Proof để bên xác minh chỉ nhận đúng một kết luận, còn người dùng không cần cài ví hay trả phí gas.',
+        'Tôi cũng nhìn blockchain từ phía dữ liệu, qua dự án phân tích đồ thị 700.000 giao dịch Ethereum để tìm ví có ảnh hưởng và giao dịch bất thường.'
+      ],
+      cvSummary: 'Sinh viên CNTT định hướng Blockchain. Đã tự xây một hệ thống Zero-Knowledge Proof end-to-end: mạch Circom, smart contract Solidity trên Sepolia, backend NestJS và giao diện React. Chú trọng kiểm thử các tình huống tấn công và bảo vệ dữ liệu người dùng.'
+    }
   },
 
-  about: {
-    paragraphs: [
-      'Tôi bắt đầu với lập trình web, nhưng dần bị cuốn vào câu hỏi "làm sao để biến dữ liệu thành quyết định" — đó là lý do phần lớn các sản phẩm gần đây của tôi kết hợp giữa giao diện người dùng và một lớp phân tích/dự đoán phía sau.',
-      'Tôi thích những vấn đề có thể chạm vào được: một quán ăn nhỏ muốn biết vì sao khách không quay lại, một hệ thống cần nhận diện biển số xe trong thời gian thực, một hạ tầng cần chịu tải mà không sập. Tôi học tốt nhất bằng cách tự xây một phiên bản hoạt động được, rồi tinh chỉnh dựa trên kết quả thực tế.',
-      'Tôi đang hướng tới vai trò Front-end / Full-stack Developer, với thế mạnh bổ sung ở phân tích dữ liệu và tư duy hệ thống — vị trí mà tôi có thể vừa xây giao diện tốt, vừa hiểu được dữ liệu đứng sau nó.'
-    ],
-    focus: [
-      { label: 'Đang tập trung', value: 'Web Development · Data Science' },
-      { label: 'Quan tâm', value: 'Machine Learning, Cloud, sản phẩm hướng dữ liệu' },
-      { label: 'Cách làm việc', value: 'Xây bản chạy được trước, tối ưu sau' }
-    ]
-  },
+  /* Thông tin nhà tuyển dụng hay hỏi — để trống thì tự ẩn */
+  quickFacts: [
+    { label: 'Có thể bắt đầu', value: '' },     // TODO: vd 'Tháng 1/2027'
+    { label: 'Khu vực', value: '' },            // TODO: vd 'TP.HCM / Bình Dương / Remote'
+    { label: 'Hình thức', value: '' },          // TODO: vd 'Full-time'
+    { label: 'Tiếng Anh', value: '' }           // TODO: vd 'Đọc tài liệu kỹ thuật tốt'
+  ],
 
+  /* Cách làm việc — mỗi ý đều có dự án chứng minh */
+  principles: [
+    { title: 'Kiểm thử cả đường đi xấu', desc: 'Proof hết hạn, bị sao chép, phát lại hay đã thu hồi đều có test riêng trong đồ án.', project: 'bdu-studenttrust' },
+    { title: 'Nói rõ giới hạn', desc: 'Mỗi dự án đều ghi phần chưa tốt và bước tiếp theo, không chỉ khoe kết quả.', project: 'ds-quan-com' },
+    { title: 'Làm tới khi dùng được', desc: 'Phân tích xong thì dựng thành dashboard để người khác tự khám phá.', project: 'ethereum-graph' }
+  ],
+
+  /* ============ KỸ NĂNG ============ */
   skills: {
-    technical: [
-      {
-        title: 'Web Development',
-        desc: 'Xây dựng giao diện responsive và ứng dụng full-stack, từ thiết kế UI đến API và cơ sở dữ liệu.',
-        tags: ['React', 'JavaScript', 'Node.js / Express', 'MySQL', 'Tailwind CSS', 'REST API']
-      },
-      {
-        title: 'Data & AI',
-        desc: 'Thực hành quy trình dữ liệu đầy đủ: thu thập, xử lý, trực quan hóa và xây dựng mô hình dự đoán.',
-        tags: ['Python', 'Pandas / Scikit-learn', 'YOLOv8', 'Apache Spark', 'Tableau', 'Logistic Regression']
-      },
-      {
-        title: 'Cloud & DevOps',
-        desc: 'Thiết kế hạ tầng mạng cloud, container hóa và tự động hóa kiểm thử / triển khai.',
-        tags: ['AWS (VPC, EC2, ECS)', 'Docker', 'GitHub Actions', 'CI/CD']
-      },
-      {
-        title: 'Mobile & Systems',
-        desc: 'Phát triển ứng dụng di động đa nền tảng và ứng dụng desktop hướng đối tượng.',
-        tags: ['Flutter / Dart', 'Firebase', 'C# / .NET', 'Unity']
-      }
-    ],
-    professional: [
-      { title: 'Nghiên cứu & Phân tích', desc: 'Đọc hiểu vấn đề, thu thập dữ liệu/tài liệu và rút ra insight có căn cứ trước khi bắt tay xây dựng.' },
-      { title: 'Giải quyết vấn đề', desc: 'Chia nhỏ vấn đề phức tạp thành các bước triển khai được, ưu tiên có bản chạy được sớm.' },
-      { title: 'Làm việc nhóm', desc: 'Đã tham gia nhiều dự án nhóm 2–4 người, quen với phân chia công việc và tích hợp phần việc của nhiều người.' },
-      { title: 'Trình bày & Tài liệu hóa', desc: 'Quen viết báo cáo kỹ thuật và trình bày quy trình, kết quả một cách rõ ràng, có cấu trúc.' }
-    ]
+    data: {
+      title: 'Data & AI',
+      desc: 'Làm sạch dữ liệu, phân tích đồ thị, huấn luyện, đánh giá mô hình và trực quan hóa.',
+      tags: ['Python', 'Pandas', 'Scikit-learn', 'NetworkX', 'YOLOv8', 'Streamlit', 'Tableau'],
+      usedIn: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate']
+    },
+    blockchain: {
+      title: 'Blockchain & Zero-Knowledge',
+      desc: 'Viết mạch ZK, smart contract và kiểm thử các tình huống tấn công trên mạng EVM.',
+      tags: ['Solidity', 'Hardhat', 'Circom', 'SnarkJS / Groth16', 'Ethers.js', 'Merkle Tree'],
+      usedIn: ['bdu-studenttrust', 'ethereum-graph']
+    },
+    web: {
+      title: 'Web & Backend',
+      desc: 'Dựng giao diện, API và cơ sở dữ liệu để kết quả thành sản phẩm chạy được.',
+      tags: ['React', 'JavaScript', 'NestJS', 'Node.js / Express', 'MySQL', 'Prisma'],
+      usedIn: ['bdu-studenttrust', 'ds-quan-com', 'ltweb-booking']
+    },
+    cloud: {
+      title: 'Cloud & DevOps',
+      desc: 'Đóng gói, tự động chạy test và triển khai ứng dụng.',
+      tags: ['Docker', 'GitHub Actions', 'AWS (VPC, EC2, ECS)', 'Postman / Newman'],
+      usedIn: ['testing-cicd', 'cloud-computing-aws']
+    }
   },
 
   /* ============ FEATURED CASE STUDIES ============ */
   featured: [
     {
+      id: 'ethereum-graph',
+      shortTitle: 'Đồ thị Ethereum',
+      roleShort: 'Cá nhân · Dữ liệu → đồ thị → dashboard',
+      facts: ['700.000 giao dịch, 9.497 block', 'PageRank, cộng đồng, bất thường', 'Dashboard lọc theo block'],
+      title: 'Tìm ví quan trọng và giao dịch bất thường trên Ethereum',
+      category: 'Data · Blockchain',
+      isGroup: false,
+      team: [],
+      cover: 'assets/img/ethereum-graph/cover.jpg',
+      coverAlt: 'Đồ thị mạng lưới giao dịch Ethereum, các ví ảnh hưởng nhất là những nút lớn ở giữa',
+      summary: 'Biến 700.000 giao dịch Ethereum thành một mạng lưới có thể khám phá: ví nào là trung tâm, ví nào thuộc cùng một nhóm và giao dịch nào bất thường.',
+      problem: 'Dữ liệu blockchain là công khai nhưng rất khó đọc. Nhìn vào bảng hàng trăm nghìn dòng, không ai biết ví nào đang giữ vai trò trung tâm hay giao dịch nào đáng chú ý.',
+      approach: 'Tôi coi mỗi địa chỉ ví là một nút và mỗi giao dịch là một cạnh có trọng số theo phí (USD). Từ đó các thuật toán đồ thị cho biết ví nào có ảnh hưởng, ví nào tạo thành cộng đồng, còn phương pháp thống kê gắn cờ các giao dịch lệch hẳn so với phần còn lại.',
+      role: 'Dự án cá nhân. Tôi thực hiện toàn bộ: lấy dữ liệu, làm sạch, tính toán đồ thị và xây dashboard.',
+      tools: ['Python', 'Pandas', 'NetworkX', 'HDFS', 'Streamlit', 'PyVis', 'Bitquery API'],
+      process: [
+        'Lấy 700.000 giao dịch (28/07 – 01/08/2024) qua API của Bitquery, 18 cột dữ liệu, lưu trên HDFS',
+        'Loại giao dịch thất bại, chuẩn hóa và gộp các cạnh trùng giữa hai ví',
+        'Tính PageRank, Betweenness và Strength để xếp hạng ảnh hưởng; phát hiện cộng đồng',
+        'Phát hiện bất thường bằng Z-score, MAD và Isolation Forest',
+        'Dựng dashboard Streamlit: chọn khoảng block, xem bảng xếp hạng, đồ thị tương tác và tải CSV'
+      ],
+      result: 'Dashboard cho phép chọn một block hoặc gộp 5 block và xem ngay mạng lưới tương ứng. Ví dụ ở block 20436737 – 20436741 có 570 địa chỉ và 393 cạnh; các ví trung tâm và cạnh bất thường được liệt kê và đánh dấu trực tiếp trên đồ thị.',
+      limits: 'Phần đồ thị chạy trong bộ nhớ của một máy nên phải xem theo từng khoảng block, và các địa chỉ chưa được gắn nhãn (sàn, DEX, bot). Bước tiếp theo là gắn nhãn địa chỉ và so sánh mạng lưới theo thời gian.',
+      learned: 'Vẽ cả đồ thị lớn lên màn hình thì không ai đọc được gì. Chọn đúng lát cắt để hiển thị quan trọng không kém chọn thuật toán.',
+      cvBullets: [
+        'Phân tích 700.000 giao dịch Ethereum (9.497 block) dưới dạng đồ thị ví – giao dịch bằng Python, Pandas, NetworkX.',
+        'Xếp hạng ví ảnh hưởng bằng PageRank / Betweenness, phát hiện cộng đồng và giao dịch bất thường (Z-score, MAD, Isolation Forest).',
+        'Xây dashboard Streamlit để lọc theo block, xem đồ thị tương tác và xuất CSV.'
+      ],
+      gallery: [
+        { src: 'assets/img/ethereum-graph/01.jpg', caption: 'Đồ thị tương tác của 5 block: nút càng lớn thì ví càng có ảnh hưởng' },
+        { src: 'assets/img/ethereum-graph/02.jpg', caption: 'Dashboard đã đọc 700.000 dòng, cho chọn khoảng block cần xem' },
+        { src: 'assets/img/ethereum-graph/03.jpg', caption: 'Bảng xếp hạng ví ảnh hưởng, thành phần liên thông và cộng đồng' },
+        { src: 'assets/img/ethereum-graph/04.jpg', caption: 'Danh sách giao dịch bất thường phát hiện bằng Z-score' }
+      ]
+    },
+    {
+      id: 'bdu-studenttrust',
+      shortTitle: 'BDU StudentTrust',
+      roleShort: 'Cá nhân · Toàn bộ hệ thống',
+      facts: ['9 smart contract trên Sepolia', '72/72 test tự động pass', 'Sinh proof trong 1,3–5,4 giây'],
+      title: 'Chứng minh đủ điều kiện mà không cần nộp bảng điểm',
+      category: 'BDU StudentTrust · Zero-Knowledge',
+      badge: 'Đồ án tốt nghiệp 2026',
+      isGroup: false,
+      team: [],
+      cvTitle: 'BDU StudentTrust: xác thực học vụ bằng Zero-Knowledge Proof',
+      coverFit: 'contain', // ảnh là sơ đồ có chữ, không được cắt
+      cover: 'assets/img/bdu-studenttrust/cover.jpg',
+      coverAlt: 'Sơ đồ luồng ba vai trò Issuer – Holder – Verifier của hệ thống BDU StudentTrust',
+      summary: 'Nền tảng chứng nhận số cho sinh viên: nhà trường cấp chứng nhận, sinh viên tự tạo bằng chứng Zero-Knowledge trên trình duyệt, nhà tuyển dụng chỉ nhận kết luận đúng hoặc sai.',
+      problem: 'Sinh viên hiện phải nộp lặp lại nhiều giấy tờ nhạy cảm (CCCD, bảng điểm, giấy xác nhận sinh viên) cho từng đơn vị khác nhau — trong khi bên xác minh trên thực tế chỉ cần biết một kết luận đúng/sai (đủ điều kiện hay không). Điều này làm tăng nguy cơ rò rỉ dữ liệu và khiến sinh viên khó kiểm soát ai đang lưu giữ thông tin cá nhân của mình.',
+      approach: 'Tôi thiết kế hệ thống theo mô hình ba vai trò Issuer – Holder – Verifier: nhà trường cấp chứng nhận học vụ đã ký số, sinh viên tự sinh bằng chứng Zero-Knowledge (zk-SNARKs/Groth16) ngay trên trình duyệt để chứng minh mình thỏa điều kiện mà không để lộ dữ liệu gốc, còn blockchain chỉ lưu commitment/Merkle root/trạng thái thu hồi — không lưu dữ liệu cá nhân dạng rõ.',
+      role: 'Đồ án tốt nghiệp cá nhân — tôi tự thực hiện toàn bộ: thiết kế kiến trúc hệ thống, viết mạch Zero-Knowledge bằng Circom, phát triển smart contract Solidity, xây dựng backend NestJS và giao diện React cho cả ba phân hệ, cùng bộ kiểm thử tự động.',
+      tools: ['zk-SNARKs (Groth16)', 'Circom', 'SnarkJS', 'Solidity', 'Hardhat', 'Poseidon Hash', 'Merkle Tree', 'ReactJS', 'NestJS', 'MySQL / Prisma', 'Ethers.js'],
+      process: [
+        'Thiết kế kiến trúc phân lớp Web2.5 (6 lớp) và mô hình ba vai trò Issuer – Holder – Verifier',
+        'Viết 3 mạch Zero-Knowledge bằng Circom: GPAThreshold, PrerequisiteEligibility (chứng minh qua Merkle Tree), CredentialOwnership',
+        'Phát triển 9 smart contract Solidity (3 registry, 3 gateway, 3 verifier sinh từ mạch bằng SnarkJS) và triển khai lên Sepolia bằng Hardhat',
+        'Xây dựng backend NestJS quản lý vòng đời credential và ứng dụng React chia theo vai trò: Student Wallet, Issuer Portal, Verifier Portal',
+        'Viết 72 kịch bản kiểm thử tự động: 41 cho mạch và smart contract dùng proof Groth16 thật (không mock), 31 cho backend. Có cả ca proof hết hạn, bị sao chép, phát lại và credential đã thu hồi'
+      ],
+      result: 'Nguyên mẫu chạy end-to-end trên Sepolia (chainId 11155111). 72/72 test tự động pass, sinh proof trong 1,3–5,4 giây tùy mạch (đo trên máy phát triển), chi phí xác minh khoảng 322.000–346.000 gas. Theo thiết kế, bên xác minh không nhận trường dữ liệu cá nhân gốc nào, chỉ nhận kết luận đúng hoặc sai kèm bằng chứng.',
+      limits: 'Đây là nguyên mẫu trên testnet, chưa qua kiểm toán bảo mật độc lập. Khóa ví relayer còn nằm ở biến môi trường, cần chuyển sang KMS/HSM; giao diện mới kiểm thử thủ công.',
+      cvBullets: [
+        'Tự thiết kế và xây toàn bộ hệ thống: 3 mạch Circom, 9 smart contract trên Sepolia, backend NestJS, giao diện React.',
+        'Viết 72 test tự động (41 test dùng proof Groth16 thật), gồm các ca phát lại, sao chép và thu hồi proof; 72/72 pass.',
+        'Sinh proof trong 1,3–5,4 giây; người dùng không cần cài ví hay trả phí gas nhờ ví relayer ở backend.'
+      ],
+      learned: 'Tự tay biến một khái niệm mật mã học trừu tượng thành một hệ thống chạy được với giao dịch blockchain thật, dạy tôi cách cân bằng giữa lý thuyết mật mã, chi phí gas thực tế và trải nghiệm người dùng phổ thông — đồng thời rèn thói quen viết kiểm thử cho cả những "đường đi xấu" (proof bị phát lại, bị sao chép, credential đã thu hồi) chứ không chỉ đường đi đúng.',
+      verifyLinks: [
+        { label: 'IssuerRegistry — đăng ký tổ chức cấp phát', url: 'https://sepolia.etherscan.io/address/0x5DEc20a992D38eBA313757d229156C70a24CB146' },
+        { label: 'CredentialRegistry — lưu commitment & Merkle root', url: 'https://sepolia.etherscan.io/address/0x72676B2d3C9B8303FDc73b469513DD71f6054B05' },
+        { label: 'RevocationRegistry — trạng thái thu hồi & nullifier', url: 'https://sepolia.etherscan.io/address/0x9688B1FDf727eD58bE2CdE2aF7B4CBD01A5F4E10' },
+        { label: 'Groth16Verifier (GPAThreshold)', url: 'https://sepolia.etherscan.io/address/0x448ea71D839A4a0eFC532dcE645C492f4E31bDE7' },
+        { label: 'ProofGateway — gateway cho STUDENT_STATUS', url: 'https://sepolia.etherscan.io/address/0x77AD85a541980D4F263118AD28BE741E3d15A54c' },
+        { label: 'Groth16VerifierPrerequisite', url: 'https://sepolia.etherscan.io/address/0xcF1Dcbde7720dc2Eb18eC323e0f47bB8926efCc6' },
+        { label: 'PrerequisiteGateway', url: 'https://sepolia.etherscan.io/address/0x1f022151Adc1d120efA09E57868aEEB6004f4005' },
+        { label: 'Groth16VerifierOwnership', url: 'https://sepolia.etherscan.io/address/0xB699ab141fEDcd7b40A1b2b406076192670B0Fa0' },
+        { label: 'OwnershipGateway — 4 loại credential dùng chung', url: 'https://sepolia.etherscan.io/address/0x3F1E97841bf43F4D053726F367703D8BF06c5081' }
+      ],
+      gallery: [
+        { src: 'assets/img/bdu-studenttrust/01.jpg', caption: 'Kiến trúc phân lớp Web2.5 — từ giao diện đến lớp Zero-Knowledge và blockchain' },
+        { src: 'assets/img/bdu-studenttrust/02.jpg', caption: '72/72 test tự động pass; thời gian sinh proof và gas đo trên Sepolia' },
+        { src: 'assets/img/bdu-studenttrust/03.jpg', caption: 'So sánh mức độ chia sẻ dữ liệu cá nhân: cách truyền thống và BDU StudentTrust' }
+      ]
+    },
+    {
       id: 'ds-quan-com',
-      title: 'Phân tích & Dự báo Hành vi Khách hàng cho Quán ăn',
+      shortTitle: 'Dashboard quán ăn',
+      roleShort: 'Cá nhân · Khảo sát → mô hình → dashboard',
+      facts: ['F1 77,5% · Accuracy 71%', '552 phản hồi khảo sát', 'Tự cài Logistic Regression'],
+      title: 'Dự báo khách có quay lại quán ăn hay không',
       category: 'Data Analytics · Product',
       isGroup: false,
       team: [],
       cover: 'assets/img/ds-quan-com/cover.jpg',
       coverAlt: 'Dashboard phân tích dữ liệu khách hàng quán ăn với biểu đồ và bảng dữ liệu',
-      summary: 'Xây dựng một hệ thống phân tích và dự báo hoàn chỉnh cho mô hình kinh doanh quán ăn nhỏ — từ khảo sát khách hàng đến dashboard dự đoán khả năng quay lại.',
+      summary: 'Từ 552 phiếu khảo sát đến một dashboard giúp chủ quán biết yếu tố nào liên quan đến việc khách quay lại, và thử thay đổi từng yếu tố.',
       problem: 'Phần lớn quán ăn nhỏ ra quyết định (thực đơn, dịch vụ, giữ chân khách) dựa trên cảm tính của chủ quán, không có dữ liệu hỗ trợ, dẫn đến khó dự đoán và cải thiện trải nghiệm khách hàng một cách có căn cứ.',
       approach: 'Tôi xây dựng một quy trình khoa học dữ liệu đầy đủ: thiết kế khảo sát thu thập phản hồi khách hàng, làm sạch và chuẩn hóa dữ liệu, sau đó tự cài đặt một mô hình Hồi quy Logistic bằng JavaScript để dự đoán xác suất khách quay lại, kết hợp kỹ thuật Trung bình động (Moving Average) để dự báo xu hướng ngắn hạn.',
       role: 'Dự án cá nhân — tôi thực hiện toàn bộ: thiết kế khảo sát, xử lý dữ liệu, xây dựng mô hình dự đoán và phát triển giao diện dashboard.',
       tools: ['JavaScript', 'ReactJS', 'Material-UI', 'Chart.js', 'Logistic Regression', 'Moving Average'],
       process: [
-        'Thu thập dữ liệu khảo sát từ 552 khách hàng thực tế qua Google Forms',
+        'Thu thập 552 phản hồi khảo sát qua Google Forms',
         'Làm sạch, chuẩn hóa và lựa chọn đặc trưng cho mô hình',
-        'Tự cài đặt và huấn luyện mô hình Hồi quy Logistic bằng JavaScript',
-        'Xây dựng dashboard React hiển thị insight, dự đoán và dự báo xu hướng theo thời gian thực'
+        'Tự cài đặt Hồi quy Logistic bằng JavaScript với 9 đặc trưng, chia 75% huấn luyện và 25% kiểm thử',
+        'Xây dashboard React có 4 trang: mô tả, mô hình, dự báo 7 ngày bằng trung bình động và góp ý của khách'
       ],
-      result: 'Một ứng dụng dashboard tương tác hoàn chỉnh, giúp người quản lý quán theo dõi mức độ hài lòng, xác định yếu tố ảnh hưởng mạnh nhất đến việc khách quay lại, và nhận cảnh báo sớm khi xu hướng có dấu hiệu giảm.',
+      result: 'Trên 138 mẫu kiểm thử, mô hình đạt Accuracy 71,0%, Precision 80,2%, Recall 75,0% và F1 77,5%. Chủ quán có thể xem trọng số từng yếu tố, kéo thanh trượt để thử tình huống và theo dõi xu hướng khách quay lại.',
+      limits: 'Nếu luôn đoán "khách sẽ quay lại" thì đã đúng 66,7%, nên mức cải thiện của mô hình còn khiêm tốn. Dữ liệu 552 dòng là nhỏ và mô hình tuyến tính. Bước tiếp theo là thêm dữ liệu, dùng cross-validation và so sánh với mô hình cây.',
+      cvBullets: [
+        'Thu thập và làm sạch 552 phản hồi khảo sát; tự cài Logistic Regression bằng JavaScript với 9 đặc trưng.',
+        'Đạt F1 77,5%, Precision 80,2%, Accuracy 71,0% trên 138 mẫu kiểm thử (mức cơ sở 66,7%).',
+        'Xây dashboard React có mô phỏng tình huống và dự báo xu hướng 7 ngày cho chủ quán.'
+      ],
       learned: 'Tự cài đặt thuật toán học máy giúp tôi hiểu sâu cách nó thực sự hoạt động, thay vì chỉ gọi một thư viện có sẵn — và quan trọng hơn, tôi học được cách biến một insight dữ liệu thành công cụ mà người không rành kỹ thuật vẫn dùng được.',
       gallery: [
-        { src: 'assets/img/ds-quan-com/01.jpg', caption: 'Trang mô hình dự đoán — nhập thông số để mô phỏng khả năng khách quay lại' },
-        { src: 'assets/img/ds-quan-com/02.jpg', caption: 'Dự báo xu hướng ngắn hạn bằng kỹ thuật Trung bình động' },
-        { src: 'assets/img/ds-quan-com/03.jpg', caption: 'Trang tổng hợp góp ý chi tiết từ khách hàng' }
+        { src: 'assets/img/ds-quan-com/01.jpg', caption: 'Kết quả huấn luyện, trọng số từng yếu tố và phần thử tình huống' },
+        { src: 'assets/img/ds-quan-com/02.jpg', caption: 'Trang tổng hợp góp ý chi tiết từ khách hàng' },
+        { src: 'assets/img/ds-quan-com/03.jpg', caption: 'Dự báo xu hướng ngắn hạn bằng trung bình động 7 ngày' }
       ]
     },
     {
       id: 'ai-license-plate',
-      title: 'Hệ thống Nhận diện Biển số xe bằng YOLOv8',
+      shortTitle: 'Nhận diện biển số',
+      roleShort: 'Cá nhân · Dữ liệu, huấn luyện, thử nghiệm',
+      facts: ['3.012 ảnh, 2 mô hình YOLOv8', 'Phát hiện nhiều xe trong một ảnh'],
+      title: 'Phát hiện và đọc biển số xe máy từ ảnh',
       category: 'Computer Vision · AI',
       isGroup: false,
       team: [],
       cover: 'assets/img/ai-license-plate/cover.jpg',
       coverAlt: 'Kết quả nhận diện biển số xe máy với khung phát hiện màu xanh',
-      summary: 'Huấn luyện mô hình object detection để phát hiện và đọc biển số xe máy Việt Nam từ ảnh thực tế.',
+      summary: 'Hai mô hình YOLOv8 nối tiếp nhau: một mô hình tìm biển số trong ảnh, một mô hình đọc từng ký tự trên biển số xe máy Việt Nam.',
       problem: 'Việc kiểm tra, đối chiếu biển số xe thủ công — trong kiểm soát vi phạm giao thông, an ninh khu vực hay quản lý bãi đỗ xe — tốn thời gian và dễ sai sót ở quy mô lớn.',
       approach: 'Tôi huấn luyện mô hình phát hiện đối tượng YOLOv8 để khoanh vùng biển số trong ảnh, sau đó thực hiện phân đoạn ký tự (character segmentation) để nhận diện từng ký tự trên biển số.',
-      role: 'Dự án cá nhân — chuẩn bị và gán nhãn dữ liệu, huấn luyện mô hình, đánh giá và tinh chỉnh kết quả.',
-      tools: ['Python', 'YOLOv8'],
+      role: 'Dự án cá nhân. Tôi chuẩn bị dữ liệu, huấn luyện hai mô hình và thử nghiệm trên ảnh thực tế.',
+      tools: ['Python', 'YOLOv8', 'Google Colab'],
       process: [
-        'Thu thập và gán nhãn dữ liệu ảnh biển số xe máy',
-        'Huấn luyện mô hình YOLOv8 để phát hiện vùng biển số',
-        'Phân đoạn và nhận diện từng ký tự trên biển số',
-        'Đánh giá độ chính xác trên nhiều ảnh thử nghiệm thực tế'
+        'Chuẩn bị 2 tập dữ liệu: 2.612 ảnh xe để tìm biển số và 400 ảnh biển số để đọc ký tự',
+        'Huấn luyện YOLOv8n phát hiện biển số trong 50 epoch, chia dữ liệu 70/20/10',
+        'Huấn luyện mô hình thứ hai trong 10 epoch để nhận diện từng ký tự',
+        'Thử trên ảnh thực tế và ghi lại các trường hợp sai'
       ],
-      result: 'Mô hình phát hiện chính xác vị trí biển số trên nhiều xe cùng lúc với độ tin cậy cao (khoảng 99% trong các trường hợp thử nghiệm); một số trường hợp ký tự mờ/góc chụp xấu vẫn còn sai sót.',
-      learned: 'Kinh nghiệm thực hành object detection trọn vẹn — từ gán nhãn dữ liệu, huấn luyện, đến việc nhận ra giới hạn thực tế của mô hình khi dữ liệu đầu vào không lý tưởng.',
+      result: 'Mô hình tìm được biển số của nhiều xe trong cùng một ảnh; ở các ảnh minh họa, độ tin cậy của khung phát hiện vào khoảng 99%. Phần đọc ký tự hoạt động tốt với biển số rõ nét.',
+      limits: 'Ký tự mờ, thiếu sáng hoặc bị che vẫn bị đọc sai, vì tập ký tự chỉ có 400 ảnh. Bước tiếp theo là tăng dữ liệu ký tự, đo mAP trên tập kiểm thử và thử mô hình CRNN.',
+      cvBullets: [
+        'Huấn luyện 2 mô hình YOLOv8 nối tiếp (tìm biển số, đọc ký tự) trên 3.012 ảnh xe máy Việt Nam.',
+        'Phát hiện nhiều biển số trong một ảnh; phân tích lỗi đọc ký tự do ảnh mờ và thiếu sáng.'
+      ],
+      learned: 'Kinh nghiệm thực hành object detection trọn vẹn — từ chuẩn bị dữ liệu, huấn luyện, đến việc nhận ra giới hạn thực tế của mô hình khi dữ liệu đầu vào không lý tưởng.',
       gallery: [
         { src: 'assets/img/ai-license-plate/01.jpg', caption: 'Phát hiện biển số với độ tin cậy 99% trên một xe đơn lẻ' },
         { src: 'assets/img/ai-license-plate/02.jpg', caption: 'Kết quả phân đoạn ký tự trên biển số #1' },
@@ -113,7 +266,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'ltweb-booking',
-      title: 'Website Đặt phòng Trực tuyến',
+      shortTitle: 'Web đặt phòng',
+      roleShort: 'Nhóm 3 · Phụ trách giao diện',
+      facts: ['Full-stack: React + Express + MySQL', 'Xác thực JWT'],
+      title: 'Website đặt phòng trực tuyến',
       category: 'Full-stack Web · Nhóm 3 người',
       isGroup: true,
       team: ['Nguyễn Long Thiên Thuận', 'Nguyễn Hoàng Nhật Tân', 'Nguyễn Trọng Hiếu'],
@@ -140,7 +296,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'cloud-computing-aws',
-      title: 'Triển khai Hạ tầng Mạng Cloud trên AWS',
+      shortTitle: 'Hạ tầng AWS',
+      roleShort: 'Cá nhân · Từ mạng đến ứng dụng',
+      facts: ['3 VPC: Peering → Transit Gateway', 'So sánh 3 phương án deploy'],
+      title: 'So sánh 3 cách triển khai ứng dụng trên AWS',
       category: 'Cloud Infrastructure · DevOps',
       isGroup: false,
       team: [],
@@ -167,7 +326,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'mobile-banking-flutter',
-      title: 'Ứng dụng Ngân hàng Di động',
+      shortTitle: 'App ngân hàng',
+      roleShort: 'Nhóm 3 · Phụ trách giao diện',
+      facts: ['Flutter đa nền tảng', 'Firebase Auth + Cloud Messaging'],
+      title: 'Ứng dụng ngân hàng di động',
       category: 'Mobile Development · Nhóm 3 người',
       isGroup: true,
       team: ['Nguyễn Long Thiên Thuận', 'Nguyễn Trọng Hiếu', 'Nguyễn Hoàng Nhật Tân'],
@@ -194,7 +356,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: 'testing-cicd',
-      title: 'Pipeline Kiểm thử & Triển khai Tự động',
+      shortTitle: 'Pipeline CI/CD',
+      roleShort: 'Cá nhân · Test → CI/CD → deploy',
+      facts: ['Test API + SQLi / XSS', 'GitHub Actions → Docker → EC2'],
+      title: 'Tự động kiểm thử và triển khai API',
       category: 'QA · DevOps',
       isGroup: false,
       team: [],
@@ -211,7 +376,11 @@ window.PORTFOLIO_DATA = {
         'Thiết lập pipeline CI/CD tự động chạy test trên GitHub Actions',
         'Đóng gói ứng dụng bằng Docker và triển khai tự động lên AWS EC2'
       ],
-      result: 'Toàn bộ quy trình test–build–deploy chuyển từ thao tác thủ công sang tự động hóa hoàn toàn, giảm đáng kể thời gian và rủi ro bỏ sót lỗi khi có thay đổi mới.',
+      result: 'Mỗi lần có thay đổi, pipeline tự chạy test, đóng gói và triển khai lên EC2, thay cho các bước làm tay.',
+      cvBullets: [
+        'Tự động hóa test API bằng Postman / Newman, gồm các ca SQL Injection và XSS.',
+        'Nối test, build Docker và triển khai lên AWS EC2 bằng GitHub Actions.'
+      ],
       learned: 'Tư duy DevOps thực sự thay đổi cách tôi nhìn kiểm thử — không phải bước kiểm tra cuối cùng, mà là một phần chạy liên tục trong suốt vòng đời phát triển.',
       gallery: [
         { src: 'assets/img/testing-cicd/01.jpg', caption: 'Bộ test case được tổ chức trong Postman Collection' },
@@ -221,36 +390,41 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  /* ============ OTHER PROJECTS (compact, no images) ============ */
+  /* ============ DỰ ÁN KHÁC (thẻ nhỏ) ============ */
   moreProjects: [
     {
+      id: 'ml-iris',
+      title: 'So sánh các mô hình học máy cơ bản',
+      category: 'Machine Learning',
+      oneLiner: 'So sánh 5 mô hình phân loại, thêm phân cụm và hồi quy trên cùng một quy trình Scikit-learn. GMM phân cụm sát nhãn thật hơn KMeans (ARI 0,90 so với 0,72).',
+      repo: 'https://github.com/nhattannn222/Machine-Learning',
+      tech: ['Python', 'Scikit-learn', 'Pandas']
+    },
+    {
+      id: 'nmktdl-tableau',
+      title: 'Khuyến mãi có làm siêu thị lãi hơn không?',
+      category: 'Data Visualization',
+      oneLiner: 'Phân tích bán hàng bằng Tableau: giảm giá 70–80% nhóm Binders làm lợi nhuận âm, còn mức 20% với nhóm Phones thì hiệu quả.',
+      tech: ['Tableau', 'Excel']
+    },
+    {
       id: 'cd1-order-system',
-      title: 'Hệ thống Đặt hàng, Báo giá & Hợp đồng Tự động',
+      title: 'Hệ thống đặt hàng, báo giá và hợp đồng',
       category: 'Web · Cloud',
       oneLiner: 'Web app quản lý đặt hàng–báo giá–hợp đồng theo kiến trúc microservices, triển khai trên AWS (VPC, EC2 Auto Scaling, RDS Multi-AZ).',
       tech: ['AWS', 'Microservices', 'JWT', 'Auto Scaling']
     },
     {
-      id: 'bigdata-ethereum',
-      title: 'Phân tích Mạng lưới Giao dịch Ethereum',
-      category: 'Big Data · Graph Analytics',
-      oneLiner: 'Phân tích ~700.000 giao dịch Ethereum bằng lý thuyết đồ thị (PageRank, Connected Components) trên Apache Spark, trực quan hóa qua dashboard.',
-      tech: ['Apache Spark', 'GraphFrames', 'Streamlit', 'Python']
-    },
-    {
-      id: 'ml-iris',
-      title: 'Pipeline Học máy Phân loại Hoa Iris',
-      category: 'Machine Learning',
-      oneLiner: 'Thực hành trọn quy trình học máy — thu thập, tiền xử lý, huấn luyện, đánh giá — cho bài toán phân loại bằng Scikit-learn.',
-      tech: ['Python', 'Scikit-learn', 'Pandas']
-    },
-    {
-      id: 'nmktdl-tableau',
-      title: 'Phân tích Tác động Khuyến mãi đến Doanh thu Siêu thị',
-      category: 'Data Visualization',
-      oneLiner: 'Dùng Tableau phân tích dữ liệu bán hàng, xác định nhóm sản phẩm nên/không nên áp dụng khuyến mãi dựa trên lợi nhuận thực tế.',
-      tech: ['Tableau', 'Excel']
-    },
+      id: 'tnpt-enumeration',
+      title: 'Thu thập thông tin hệ thống trong kiểm thử xâm nhập',
+      category: 'Security · Nhóm 3 người',
+      oneLiner: 'Thực hành kỹ thuật Enumeration trong kiểm thử xâm nhập trên môi trường giả lập, đề xuất cải thiện cấu hình bảo mật.',
+      tech: ['Penetration Testing']
+    }
+  ],
+
+  /* Đã cất đi để trang tập trung. Muốn hiện lại: chuyển sang moreProjects và thêm id vào tracks.*.more */
+  archivedProjects: [
     {
       id: 'tkweb-fashion',
       title: 'Giao diện Website Thời trang',
@@ -301,13 +475,6 @@ window.PORTFOLIO_DATA = {
       tech: ['Real-time Rendering', 'NPR']
     },
     {
-      id: 'tnpt-enumeration',
-      title: 'Điều tra Thông tin Hệ thống (Enumeration)',
-      category: 'Security · Nhóm 3 người',
-      oneLiner: 'Thực hành kỹ thuật Enumeration trong kiểm thử xâm nhập trên môi trường giả lập, đề xuất cải thiện cấu hình bảo mật.',
-      tech: ['Penetration Testing']
-    },
-    {
       id: 'tmdt-fraud-analysis',
       title: 'Phân tích Lừa đảo Thương mại Điện tử',
       category: 'Research',
@@ -321,15 +488,8 @@ window.PORTFOLIO_DATA = {
     school: 'Trường Đại học Bình Dương',
     faculty: 'Khoa Công nghệ Thông tin, Robot & Trí tuệ Nhân tạo',
     status: 'Đang theo học',
-    note: 'Chương trình bao gồm nền tảng lập trình hướng đối tượng, phát triển web, cơ sở dữ liệu, cùng các môn chuyên sâu như AI, machine learning, big data, cloud computing, an toàn thông tin và quản trị dự án phần mềm.'
+    note: 'Đồ án tốt nghiệp: BDU StudentTrust, nền tảng xác thực học vụ bằng Zero-Knowledge Proof. Môn chuyên sâu: Machine Learning, Big Data, AI, Cloud Computing, An toàn thông tin.'
   },
-
-  achievements: [
-    'Tự tay xây dựng và hoàn thiện nhiều sản phẩm trải dài Data Science, AI, Web, Cloud, Mobile và DevOps',
-    'Tự thiết kế & triển khai một hệ thống phân tích dữ liệu dạng dashboard hoàn chỉnh, từ thu thập đến trực quan hóa',
-    'Thiết kế và triển khai hạ tầng mạng nhiều lớp, container hóa ứng dụng trên AWS',
-    'Kinh nghiệm làm việc trong các nhóm 2–4 người ở nhiều dự án full-stack và mobile thực tế'
-  ],
 
   contact: {
     email: '22050101@student.bdu.edu.vn',

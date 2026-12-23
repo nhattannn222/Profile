@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CV — Nguyễn Hoàng Nhật Tân</title>
+<!-- Nguồn của 2 file PDF trong assets/cv/. Nội dung lấy từ js/data.js.
+     Tạo lại PDF: mở cv.html?for=data (hoặc ?for=blockchain), Ctrl+P, khổ A4, Lưu thành PDF. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 400 9.6pt/1.45 Manrope, 'Segoe UI', sans-serif; color: #1c1b19; background: #e9e6df; }
+  main { width: 210mm; min-height: 296mm; margin: 0 auto; padding: 13mm 15mm; background: #fff; }
+  @media print { body { background: #fff; } }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 21pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+  .role { font-size: 11.5pt; font-weight: 700; color: #b03a0a; margin: 1mm 0 2mm; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 9pt; color: #4a4740; }
+  h2 { font-size: 11pt; font-weight: 800; color: #b03a0a; border-bottom: 1.2pt solid #1c1b19; padding-bottom: .8mm; margin: 4.6mm 0 2.2mm; }
+  .p { margin-bottom: 2.8mm; break-inside: avoid; }
+  .p__top { display: flex; justify-content: space-between; gap: 6mm; align-items: baseline; }
+  h3 { font-size: 10.2pt; font-weight: 700; }
+  .meta { font-size: 8.7pt; color: #5c5952; white-space: nowrap; }
+  .tech { font-size: 8.7pt; color: #5c5952; }
+  ul { padding-left: 4.2mm; }
+  li { margin-top: .4mm; }
+  .sk { display: grid; grid-template-columns: 54mm 1fr; gap: 1mm 3mm; }
+  .sk dt { font-weight: 700; }
+</style>
+</head>
+<body>
+<main id="cv"></main>
+<script src="js/data.js"></script>
+<script>
+(function () {
+  var d = window.PORTFOLIO_DATA, q = new URLSearchParams(location.search).get('for');
+  var t = Object.prototype.hasOwnProperty.call(d.tracks, q) ? d.tracks[q] : d.tracks[d.defaultTrack], c = d.contact;
+  var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var facts = d.quickFacts.filter(function (f) { return f.value; });
+  document.title = 'CV — ' + d.identity.name + ' — ' + t.label;
+  document.getElementById('cv').innerHTML =
+    '<h1>' + e(d.identity.name) + '</h1><p class="role">Intern / Fresher ' + e(t.label) + '</p>' +
+    '<div class="contact"><a href="mailto:' + e(c.email) + '">' + e(c.email) + '</a><a href="' + e(c.github) + '">' + e(c.github.replace('https://', '')) + '</a><a href="' + e(c.linkedin) + '">Hồ sơ LinkedIn</a>' +
+      facts.map(function (f) { return '<span>' + e(f.label) + ': ' + e(f.value) + '</span>'; }).join('') + '</div>' +
+    '<h2>Giới thiệu</h2><p>' + e(t.cvSummary) + '</p>' +
+    '<h2>Kỹ năng</h2><dl class="sk">' + t.skills.map(function (id) { var s = d.skills[id]; return '<dt>' + e(s.title) + '</dt><dd>' + e(s.tags.join(', ')) + '</dd>'; }).join('') + '</dl>' +
+    '<h2>Dự án</h2>' + t.projects.map(function (id) {
+      var p = d.featured.filter(function (x) { return x.id === id; })[0];
+      return '<div class="p"><div class="p__top"><h3>' + e(p.cvTitle || p.title) + '</h3><span class="meta">' + e(p.badge || (p.isGroup ? 'Dự án nhóm' : 'Dự án cá nhân')) + '</span></div>' +
+        '<p class="tech">' + e(p.tools.slice(0, 8).join(', ')) + '</p><ul>' + p.cvBullets.map(function (b) { return '<li>' + e(b) + '</li>'; }).join('') + '</ul></div>';
+    }).join('') +
+    '<h2>Học vấn</h2><div class="p__top"><h3>' + e(d.education.degree) + '</h3><span class="meta">' + e(d.education.status) + '</span></div>' +
+    '<p>' + e(d.education.school) + ', ' + e(d.education.faculty) + '</p><p>' + e(d.education.note) + '</p>';
+})();
+</script>
+</body>
+</html>
