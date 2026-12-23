@@ -23,7 +23,7 @@ window.PORTFOLIO_DATA = {
       more: ['bdu-studenttrust', 'cloud-computing-aws', 'testing-cicd', 'ltweb-booking'],
       cvProjects: ['ethereum-graph', 'ds-quan-com', 'ai-license-plate', 'bdu-studenttrust'],
       skills: ['data', 'web', 'cloud', 'blockchain'],
-      cvSummary: 'Sinh viên CNTT định hướng Data / AI. Đã tự làm trọn quy trình từ thu thập, làm sạch dữ liệu, xây dựng và đánh giá mô hình đến dashboard tương tác. Có nền tảng web và blockchain để đưa kết quả thành sản phẩm.'
+      cvSummary: 'Cử nhân CNTT định hướng Data / AI. Đã tự làm trọn quy trình từ thu thập, làm sạch dữ liệu, xây dựng và đánh giá mô hình đến dashboard tương tác. Có nền tảng web và blockchain để đưa kết quả thành sản phẩm.'
     },
     blockchain: {
       label: 'Blockchain',
@@ -34,7 +34,7 @@ window.PORTFOLIO_DATA = {
       more: ['testing-cicd', 'ds-quan-com', 'cloud-computing-aws', 'ltweb-booking'],
       cvProjects: ['bdu-studenttrust', 'ethereum-graph', 'testing-cicd', 'ds-quan-com'],
       skills: ['blockchain', 'web', 'cloud', 'data'],
-      cvSummary: 'Sinh viên CNTT định hướng Blockchain. Đã tự xây một hệ thống Zero-Knowledge Proof end-to-end: mạch Circom, smart contract Solidity trên Sepolia, backend NestJS và giao diện React. Chú trọng kiểm thử các tình huống tấn công và bảo vệ dữ liệu người dùng.'
+      cvSummary: 'Cử nhân CNTT định hướng Blockchain. Đã tự xây một hệ thống Zero-Knowledge Proof end-to-end: mạch Circom, smart contract Solidity trên Sepolia, backend NestJS và giao diện React. Chú trọng kiểm thử các tình huống tấn công và bảo vệ dữ liệu người dùng.'
     }
   },
 
@@ -471,7 +471,7 @@ window.PORTFOLIO_DATA = {
     degree: 'Cử nhân Công nghệ Thông tin',
     school: 'Trường Đại học Bình Dương',
     faculty: 'Khoa Công nghệ Thông tin, Robot & Trí tuệ Nhân tạo',
-    status: 'Đang theo học',
+    status: 'Đã tốt nghiệp',
     note: 'Đồ án tốt nghiệp: BDU StudentTrust, nền tảng xác thực học vụ bằng Zero-Knowledge Proof. Môn chuyên sâu: Machine Learning, Big Data, AI, Cloud Computing, An toàn thông tin.'
   },
 
