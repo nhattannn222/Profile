@@ -476,7 +476,7 @@ window.PORTFOLIO_DATA = {
   },
 
   contact: {
-    email: '22050101@student.bdu.edu.vn',
+    email: 'nhnt205@gmail.com',
     linkedin: 'https://www.linkedin.com/in/t%C3%A2n-nguy%E1%BB%85n-ho%C3%A0ng-nh%E1%BA%ADt-520640313/',
     github: 'https://github.com/nhattannn222'
   }
